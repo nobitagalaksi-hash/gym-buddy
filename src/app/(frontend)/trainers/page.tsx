@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { TrainerCard } from '@/components/TrainerCard'
 import { getPayloadClient } from '@/lib/payload'
 import type { Where } from 'payload'
+import type { Trainer } from '@/payload-types'
 
 export default async function TrainersPage({
   searchParams,
@@ -13,25 +14,33 @@ export default async function TrainersPage({
 }) {
   await connection()
   const { q = '', city = '', specialty = '' } = await searchParams
-  const payload = await getPayloadClient()
-  const conditions: Where[] = [{ verificationStatus: { equals: 'verified' } }]
 
-  if (q) {
-    conditions.push({
-      or: [{ name: { contains: q } }, { specialty: { contains: q } }, { bio: { contains: q } }],
+  let trainers: Trainer[] = []
+
+  try {
+    const payload = await getPayloadClient()
+    const conditions: Where[] = [{ verificationStatus: { equals: 'verified' } }]
+
+    if (q) {
+      conditions.push({
+        or: [{ name: { contains: q } }, { specialty: { contains: q } }, { bio: { contains: q } }],
+      })
+    }
+    if (city) conditions.push({ city: { equals: city } })
+    if (specialty) conditions.push({ specialty: { contains: specialty } })
+
+    const result = await payload.find({
+      collection: 'trainers',
+      overrideAccess: false,
+      depth: 1,
+      limit: 24,
+      sort: '-rating',
+      where: { and: conditions },
     })
+    trainers = result.docs
+  } catch (error) {
+    console.error('Tidak dapat memuat daftar trainer:', error)
   }
-  if (city) conditions.push({ city: { equals: city } })
-  if (specialty) conditions.push({ specialty: { contains: specialty } })
-
-  const { docs: trainers } = await payload.find({
-    collection: 'trainers',
-    overrideAccess: false,
-    depth: 1,
-    limit: 24,
-    sort: '-rating',
-    where: { and: conditions },
-  })
 
   return (
     <>
@@ -60,7 +69,11 @@ export default async function TrainersPage({
         </section>
 
         <section className="page-shell py-10 sm:py-14">
-          <form className="grid gap-3 rounded-2xl border border-[#e4dfd6] bg-white p-3 shadow-[0_12px_40px_rgba(43,50,40,.06)] md:grid-cols-[1.5fr_1fr_1fr_auto]">
+          <form
+            action="/trainers"
+            method="get"
+            className="grid gap-3 rounded-2xl border border-[#e4dfd6] bg-white p-3 shadow-[0_12px_40px_rgba(43,50,40,.06)] md:grid-cols-[1.5fr_1fr_1fr_auto]"
+          >
             <label className="relative">
               <span className="sr-only">Cari trainer</span>
               <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#7d827a]" />
