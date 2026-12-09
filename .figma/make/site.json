@@ -1,0 +1,10 @@
+{
+  "description": "A web application designed to meet the specified requirements, helping users complete their intended tasks efficiently.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

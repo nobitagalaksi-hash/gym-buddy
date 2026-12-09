@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+@layer base {
+  * {
+    border-color: #e6e1d8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-poppins), sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary {
+    outline-color: #63795a;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: min(100% - 2rem, 1220px);
+    margin-inline: auto;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: 180ms ease;
+  }
+
+  .btn-primary {
+    background: #63795a;
+    color: white;
+    box-shadow: 0 8px 20px rgb(66 84 59 / 0.16);
+  }
+
+  .btn-primary:hover {
+    background: #506648;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    border: 1px solid #dcd7ce;
+    background: #fffdf9;
+    color: #343833;
+  }
+
+  .btn-secondary:hover {
+    background: #f3f2ec;
+  }
+
+  .nav-link {
+    transition: color 150ms ease;
+  }
+
+  .nav-link:hover {
+    color: #4f6549;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #63705f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    max-width: 760px;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.02;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #4f6549;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .form-label {
+    display: grid;
+    gap: 0.55rem;
+    color: #383c37;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .form-input {
+    min-height: 3.25rem;
+    width: 100%;
+    border: 1px solid #ddd8cf;
+    border-radius: 0.9rem;
+    background: white;
+    padding: 0.85rem 1rem;
+    color: #252824;
+    font-size: 0.9rem;
+  }
+
+  .form-input::placeholder {
+    color: #9a9d96;
+  }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font:
+    600 14px/1.2 system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
