@@ -17,8 +17,9 @@ export async function loginAction(_state: AuthState, formData: FormData): Promis
 
   try {
     await appAuth.login(email, password)
-  } catch {
-    return { error: 'Email atau password tidak sesuai.' }
+  } catch (error) {
+    console.error('Login gagal:', error)
+    return { error: 'Tidak dapat masuk. Periksa database atau email dan password Anda.' }
   }
   redirect('/dashboard')
 }
@@ -39,16 +40,17 @@ export async function registerAction(_state: AuthState, formData: FormData): Pro
     return { error: 'Pilih jenis akun yang valid.' }
   }
 
-  const payload = await getPayloadClient()
   try {
+    const payload = await getPayloadClient()
     await payload.create({
       collection: 'users',
       overrideAccess: false,
       data: { name, email, phone, password, role },
     })
-  } catch {
+  } catch (error) {
+    console.error('Registrasi gagal:', error)
     return {
-      error: 'Akun tidak dapat dibuat. Email mungkin sudah digunakan.',
+      error: 'Akun tidak dapat dibuat. Periksa koneksi database atau email mungkin sudah digunakan.',
     }
   }
   redirect('/login?registered=1')
