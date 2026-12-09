@@ -19,7 +19,7 @@ export async function loginAction(_state: AuthState, formData: FormData): Promis
     await appAuth.login(email, password)
   } catch (error) {
     console.error('Login gagal:', error)
-    return { error: 'Tidak dapat masuk. Periksa database atau email dan password Anda.' }
+    return { error: 'Email atau password tidak sesuai, atau database belum dapat dijangkau.' }
   }
   redirect('/dashboard')
 }
@@ -50,7 +50,7 @@ export async function registerAction(_state: AuthState, formData: FormData): Pro
   } catch (error) {
     console.error('Registrasi gagal:', error)
     return {
-      error: 'Akun tidak dapat dibuat. Periksa koneksi database atau email mungkin sudah digunakan.',
+      error: 'Akun belum dapat dibuat. Periksa koneksi database atau gunakan email yang belum terdaftar.',
     }
   }
   redirect('/login?registered=1')
