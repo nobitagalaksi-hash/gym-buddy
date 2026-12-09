@@ -46,13 +46,12 @@ export async function registerAction(_state: AuthState, formData: FormData): Pro
       overrideAccess: false,
       data: { name, email, phone, password, role },
     })
-    await appAuth.login(email, password)
   } catch {
     return {
       error: 'Akun tidak dapat dibuat. Email mungkin sudah digunakan.',
     }
   }
-  redirect('/dashboard')
+  redirect('/login?registered=1')
 }
 
 export async function logoutAction() {

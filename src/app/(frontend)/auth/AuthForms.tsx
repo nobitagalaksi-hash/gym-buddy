@@ -1,12 +1,19 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useEffect, useActionState } from 'react'
 import { loginAction, registerAction, type AuthState } from '@/app/(frontend)/auth/actions'
 
 const initialState: AuthState = {}
 
-export function LoginForm() {
+export function LoginForm({ registered = false }: { registered?: boolean }) {
   const [state, action, pending] = useActionState(loginAction, initialState)
+
+  useEffect(() => {
+    if (!registered) return
+    window.alert('Akun berhasil dibuat. Silakan masuk dengan email dan password Anda.')
+    window.history.replaceState({}, '', '/login')
+  }, [registered])
+
   return (
     <form action={action} className="space-y-4">
       <label className="form-label">

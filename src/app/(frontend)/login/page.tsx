@@ -5,10 +5,11 @@ import { LoginForm, RegisterForm } from '@/app/(frontend)/auth/AuthForms'
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string }>
+  searchParams: Promise<{ mode?: string; registered?: string }>
 }) {
-  const { mode } = await searchParams
+  const { mode, registered } = await searchParams
   const isRegister = mode === 'register'
+  const registrationSuccess = registered === '1'
 
   return (
     <main className="grid min-h-screen lg:grid-cols-[.85fr_1.15fr]">
@@ -50,6 +51,11 @@ export default async function LoginPage({
               Daftar
             </Link>
           </div>
+          {registrationSuccess ? (
+            <div className="mt-6 rounded-xl border border-[#cddac5] bg-[#eff5eb] px-4 py-3 text-sm font-semibold text-[#4e6547]">
+              Akun berhasil dibuat. Silakan masuk dengan email dan password Anda.
+            </div>
+          ) : null}
           <div className="mt-9">
             <p className="eyebrow">{isRegister ? 'Akun baru' : 'Selamat datang'}</p>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
@@ -61,7 +67,9 @@ export default async function LoginPage({
                 : 'Gunakan email dan password yang sudah terdaftar.'}
             </p>
           </div>
-          <div className="mt-8">{isRegister ? <RegisterForm /> : <LoginForm />}</div>
+          <div className="mt-8">
+            {isRegister ? <RegisterForm /> : <LoginForm registered={registrationSuccess} />}
+          </div>
           <Link href="/" className="mt-8 block text-center text-sm font-semibold text-[#607058]">
             ← Kembali ke beranda
           </Link>
