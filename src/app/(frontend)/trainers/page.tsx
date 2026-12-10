@@ -16,6 +16,7 @@ export default async function TrainersPage({
   const { q = '', city = '', specialty = '', level = '' } = await searchParams
 
   let trainers: Trainer[] = []
+  let trainerCount = 0
 
   try {
     const payload = await getPayloadClient()
@@ -39,6 +40,7 @@ export default async function TrainersPage({
       where: { and: conditions },
     })
     trainers = result.docs
+    trainerCount = result.totalDocs
   } catch (error) {
     console.error('Tidak dapat memuat daftar trainer:', error)
   }
@@ -63,7 +65,7 @@ export default async function TrainersPage({
                 </p>
               </div>
               <span className="rounded-full border border-[#d6dace] bg-white/70 px-4 py-2 text-sm font-semibold text-[#596555]">
-                {trainers.length} trainer tersedia
+                {trainerCount} trainer tersedia
               </span>
             </div>
           </div>
