@@ -29,6 +29,7 @@ const serviceCards = [
     number: '01',
     image: '/images/services/strength.jpg',
     alt: 'Trainer mendampingi latihan strength di rumah',
+    specialty: 'Strength',
   },
   {
     title: 'Pilates & Yoga',
@@ -36,6 +37,7 @@ const serviceCards = [
     number: '02',
     image: '/images/services/pilates.jpg',
     alt: 'Sesi Pilates personal di rumah',
+    specialty: 'Pilates',
   },
   {
     title: 'Weight Management',
@@ -43,6 +45,7 @@ const serviceCards = [
     number: '03',
     image: '/images/services/weight-management.jpg',
     alt: 'Trainer mendampingi program weight management',
+    specialty: 'Weight',
   },
   {
     title: 'Mobility',
@@ -50,6 +53,7 @@ const serviceCards = [
     number: '04',
     image: '/images/services/mobility.jpg',
     alt: 'Sesi mobility dan peregangan bersama trainer',
+    specialty: 'Mobility',
   },
 ]
 
@@ -186,9 +190,11 @@ export default function HomePage() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {serviceCards.map((service) => (
-              <article
+              <Link
+                href={`/trainers?specialty=${encodeURIComponent(service.specialty)}`}
                 key={service.title}
-                className="group overflow-hidden rounded-[1.75rem] border border-[#e4e0d7] bg-[#f8f6f0] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(46,53,44,.14)]"
+                className="group block overflow-hidden rounded-[1.75rem] border border-[#e4e0d7] bg-[#f8f6f0] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(46,53,44,.14)]"
+                aria-label={`Cari trainer ${service.title}`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#e4e4dc]">
                   <Image
@@ -210,7 +216,7 @@ export default function HomePage() {
                   <h3 className="text-xl font-bold tracking-[-0.03em]">{service.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-[#777d74]">{service.body}</p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </section>

@@ -104,6 +104,7 @@ export default async function TrainersPage({
                 <option value="Strength">Strength</option>
                 <option value="Pilates">Pilates & Yoga</option>
                 <option value="Weight">Weight Management</option>
+                <option value="Mobility">Mobility</option>
               </select>
             </label>
             <button className="btn-primary min-h-13 px-7" type="submit">

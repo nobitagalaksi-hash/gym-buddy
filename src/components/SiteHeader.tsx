@@ -1,7 +1,11 @@
 import Link from 'next/link'
 import { Brand } from '@/components/Brand'
+import { appAuth } from '@/lib/app-auth'
+import { logoutAction } from '@/app/(frontend)/auth/actions'
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const user = await appAuth.currentUser()
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#e8e4dc] bg-[#fffdf9]/95 backdrop-blur">
       <div className="page-shell flex h-20 items-center justify-between gap-6">
@@ -24,12 +28,27 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="hidden items-center gap-3 md:flex">
-          <Link className="btn-secondary px-5 py-2.5" href="/login">
-            Masuk
-          </Link>
-          <Link className="btn-primary px-5 py-2.5" href="/trainers">
-            Mulai Sekarang
-          </Link>
+          {!user ? (
+            <>
+              <Link className="btn-secondary px-5 py-2.5" href="/login">
+                Masuk
+              </Link>
+              <Link className="btn-primary px-5 py-2.5" href="/trainers">
+                Mulai Sekarang
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link className="btn-secondary px-5 py-2.5" href="/dashboard">
+                Dashboard
+              </Link>
+              <form action={logoutAction}>
+                <button type="submit" className="btn-primary px-5 py-2.5">
+                  Keluar
+                </button>
+              </form>
+            </>
+          )}
         </div>
         <details className="relative md:hidden">
           <summary className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-[#ddd8cf]">
@@ -47,9 +66,25 @@ export function SiteHeader() {
             <Link className="rounded-xl px-4 py-3 hover:bg-[#f4f3ed]" href="/trainers">
               Cari Trainer
             </Link>
-            <Link className="rounded-xl px-4 py-3 hover:bg-[#f4f3ed]" href="/login">
-              Masuk / Daftar
-            </Link>
+            {!user ? (
+              <Link className="rounded-xl px-4 py-3 hover:bg-[#f4f3ed]" href="/login">
+                Masuk / Daftar
+              </Link>
+            ) : (
+              <>
+                <Link className="rounded-xl px-4 py-3 hover:bg-[#f4f3ed]" href="/dashboard">
+                  Dashboard
+                </Link>
+                <form action={logoutAction}>
+                  <button
+                    type="submit"
+                    className="rounded-xl px-4 py-3 text-left hover:bg-[#f4f3ed] w-full"
+                  >
+                    Keluar
+                  </button>
+                </form>
+              </>
+            )}
           </nav>
         </details>
       </div>
