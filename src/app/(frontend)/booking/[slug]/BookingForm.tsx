@@ -39,8 +39,8 @@ export function BookingForm({
           <span className="flex items-center gap-2">
             <Calendar className="size-4 text-[#64795d]" /> Tanggal & waktu
           </span>
-          <select className="form-input" name="availability" required>
-            <option value="">Pilih slot tersedia</option>
+          <select className="form-input" name="availability" required disabled={slots.length === 0}>
+            <option value="">{slots.length === 0 ? 'Belum ada jadwal tersedia' : 'Pilih slot tersedia'}</option>
             {slots.map((slot) => (
               <option key={slot.id} value={slot.id}>
                 {new Intl.DateTimeFormat('id-ID', {
@@ -54,6 +54,11 @@ export function BookingForm({
               </option>
             ))}
           </select>
+          {slots.length === 0 ? (
+            <span className="mt-2 block text-xs leading-5 text-[#9a5d55]">
+              Trainer ini belum memiliki jadwal. Silakan pilih trainer lain.
+            </span>
+          ) : null}
         </label>
       </div>
       <label className="form-label">
