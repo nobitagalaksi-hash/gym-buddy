@@ -17,6 +17,9 @@ importers:
       '@payloadcms/next':
         specifier: 4.0.0-beta.12
         version: 4.0.0-beta.12(@types/react@19.3.0)(graphql@16.15.0)(monaco-editor@0.55.1)(next@16.4.6(@types/node@24.12.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+      '@payloadcms/plugin-import-export':
+        specifier: 4.0.0-beta.12
+        version: 4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.55.1)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@payloadcms/plugin-mcp':
         specifier: 4.0.0-beta.12
         version: 4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.55.1)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))
@@ -47,6 +50,9 @@ importers:
       payload:
         specifier: 4.0.0-beta.12
         version: 4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3)
+      pg:
+        specifier: ^8.23.1
+        version: 8.23.1
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1402,6 +1408,12 @@ packages:
       react: ^19.3.1
       react-dom: ^19.3.1
 
+  '@payloadcms/plugin-import-export@4.0.0-beta.12':
+    resolution: {integrity: sha512-NsZHxyYzByuShJFNtW7juPoI/VkQAPzOr32ehznYjLDhFDQXR/teY5NwRSSZYW7gFIgo+KoJzKvzgU+7S0taGw==}
+    peerDependencies:
+      '@payloadcms/ui': 4.0.0-beta.12
+      payload: 4.0.0-beta.12
+
   '@payloadcms/plugin-mcp@4.0.0-beta.12':
     resolution: {integrity: sha512-OjOQQL/Ea+yxk2/Q1GpLkUKPO5nAjqWfuK2e4MFc/5soS8CvWyqKoW382aWQBE6EAHOo8Pixa5rYRvLorPuTNg==}
     hasBin: true
@@ -1771,6 +1783,12 @@ packages:
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
+
+  csv-parse@7.0.2:
+    resolution: {integrity: sha512-uKZghv9UmPkMVLYy//KZ9HFAIJsl7wkhoEdIL0+rhuSY9pZQlhaeGEDPIe+/w7eh81MOql8Q/9+inAGWG6ZHYA==}
+
+  csv-stringify@6.5.2:
+    resolution: {integrity: sha512-RFPahj0sXcmUyjrObAK+DOWtMvMIFV328n4qZJhgX3x2RqkQgOTU2mCUmiFR0CzM6AzChlRSUErjiJeEt8BaQA==}
 
   dataloader@2.2.3:
     resolution: {integrity: sha512-y2krtASINtPFS1rSDjacrFgn1dcUuoREVabwlOGOe4SdxenREqwjwjElAdwvbGM7kgZz9a3KVicWR7vcz8rnzA==}
@@ -2566,6 +2584,15 @@ packages:
 
   pg@8.20.0:
     resolution: {integrity: sha512-ldhMxz2r8fl/6QkXnBD3CR9/xg694oT6DZQ2s6c/RI28OjtSOpxnPrUCGOBJ46RCUxcWdx3p6kw/xnDHjKvaRA==}
+    engines: {node: '>= 16.0.0'}
+    peerDependencies:
+      pg-native: '>=3.0.1'
+    peerDependenciesMeta:
+      pg-native:
+        optional: true
+
+  pg@8.23.1:
+    resolution: {integrity: sha512-aL96AHANtWjPLDOLqnhx+ngp9+UK7ETEU8VJrDCGvsSSi/mGLcWYsS6Herg7lmaBJe4uwrfqsa7gTEFaSizDoQ==}
     engines: {node: '>= 16.0.0'}
     peerDependencies:
       pg-native: '>=3.0.1'
@@ -4280,6 +4307,19 @@ snapshots:
       - supports-color
       - typescript
 
+  '@payloadcms/plugin-import-export@4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.55.1)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@faceless-ui/modal': 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@payloadcms/translations': 4.0.0-beta.12
+      '@payloadcms/ui': 4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.55.1)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+      csv-parse: 7.0.2
+      csv-stringify: 6.5.2
+      payload: 4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3)
+      qs-esm: 8.0.1
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
   '@payloadcms/plugin-mcp@4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.55.1)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))':
     dependencies:
       '@modelcontextprotocol/server': 2.4.0
@@ -4690,6 +4730,10 @@ snapshots:
   csstype@3.2.3: {}
 
   csstype@3.2.4: {}
+
+  csv-parse@7.0.2: {}
+
+  csv-stringify@6.5.2: {}
 
   dataloader@2.2.3: {}
 
@@ -5589,6 +5633,10 @@ snapshots:
     dependencies:
       pg: 8.20.0
 
+  pg-pool@3.14.0(pg@8.23.1):
+    dependencies:
+      pg: 8.23.1
+
   pg-protocol@1.16.1: {}
 
   pg-types@2.2.0:
@@ -5603,6 +5651,16 @@ snapshots:
     dependencies:
       pg-connection-string: 2.14.1
       pg-pool: 3.14.0(pg@8.20.0)
+      pg-protocol: 1.16.1
+      pg-types: 2.2.0
+      pgpass: 1.0.5
+    optionalDependencies:
+      pg-cloudflare: 1.4.1
+
+  pg@8.23.1:
+    dependencies:
+      pg-connection-string: 2.14.1
+      pg-pool: 3.14.0(pg@8.23.1)
       pg-protocol: 1.16.1
       pg-types: 2.2.0
       pgpass: 1.0.5

@@ -4,30 +4,23 @@ import configPromise from '@payload-config'
 const config = await configPromise
 const payload = await getPayload({ config })
 
-const trainers = await payload.find({
-  collection: 'trainers',
-  overrideAccess: true,
-  limit: 1000,
-  depth: 0,
-})
+const ranges = [
+  { level: 'junior', price: 80000 },
+  { level: 'senior', price: 125000 },
+  { level: 'professional', price: 187500 },
+] as const
 
 let updated = 0
 
-for (const trainer of trainers.docs) {
-  const price =
-    trainer.level === 'professional'
-      ? 187500
-      : trainer.level === 'senior'
-      ? 125000
-      : 80000
-
-  await payload.update({
+for (const range of ranges) {
+  const result = await payload.update({
     collection: 'trainers',
     overrideAccess: true,
-    id: trainer.id,
-    data: { price },
+    where: { level: { equals: range.level } },
+    data: { price: range.price },
   })
-  updated++
+  updated += result.docs.length
 }
 
-console.log(JSON.stringify({ updated, total: trainers.totalDocs }))
+const total = await payload.count({ collection: 'trainers', overrideAccess: true })
+console.log(JSON.stringify({ updated, total: total.totalDocs }))
