@@ -4,12 +4,6 @@ import configPromise from '@payload-config'
 const config = await configPromise
 const payload = await getPayload({ config })
 
-const existing = await payload.count({ collection: 'availability', overrideAccess: true })
-if (existing.totalDocs > 0) {
-  console.log(JSON.stringify({ alreadySeeded: existing.totalDocs, created: 0 }))
-  process.exit(0)
-}
-
 const trainers = await payload.find({
   collection: 'trainers',
   overrideAccess: true,
@@ -26,7 +20,21 @@ const times = [
 ]
 
 for (const trainer of trainers.docs) {
-  for (let day = 1; day <= 8; day++) {
+  const existingSlots = await payload.count({
+    collection: 'availability',
+    overrideAccess: true,
+    where: {
+      and: [
+        { trainer: { equals: trainer.id } },
+        { available: { equals: true } },
+        { startAt: { greater_than: new Date().toISOString() } },
+      ],
+    },
+  })
+
+  const missing = Math.max(0, 8 - existingSlots.totalDocs)
+  for (let slotIndex = 0; slotIndex < missing; slotIndex++) {
+    const day = slotIndex + 1
     const time = times[(day + Number(trainer.id)) % times.length]
     const start = new Date()
     start.setDate(start.getDate() + day)

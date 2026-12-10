@@ -6,6 +6,7 @@ import { Brand } from '@/components/Brand'
 import { logoutAction } from '@/app/(frontend)/auth/actions'
 import { appAuth } from '@/lib/app-auth'
 import { getPayloadClient } from '@/lib/payload'
+import { SessionReminder } from '@/components/SessionReminder'
 
 export default async function DashboardPage({
   searchParams,
@@ -28,6 +29,18 @@ export default async function DashboardPage({
 
   return (
     <main className="min-h-screen bg-[#f5f4ee] lg:grid lg:grid-cols-[270px_1fr]">
+      <SessionReminder
+        bookings={bookings
+          .filter((item) => ['pending', 'accepted'].includes(item.status))
+          .map((item) => ({
+            id: item.id,
+            scheduledAt: item.scheduledAt,
+            trainerName:
+              typeof item.trainer === 'object' && item.trainer?.name
+                ? item.trainer.name
+                : 'Trainer',
+          }))}
+      />
       <aside className="border-b border-[#e1ddd4] bg-white p-6 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
         <Brand compact />
         <nav className="mt-10 grid grid-cols-2 gap-2 text-sm lg:grid-cols-1">

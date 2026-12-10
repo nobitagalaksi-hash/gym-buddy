@@ -36,6 +36,33 @@ export const Bookings: CollectionConfig = {
     delete: ({ req }) => isPayloadAdmin(req.user),
   },
   hooks: {
+    afterChange: [
+      async ({ doc, operation, previousDoc, req }) => {
+        const slotId = typeof doc.availability === 'object' ? doc.availability?.id : doc.availability
+        if (!slotId) return doc
+
+        if (operation === 'create') {
+          await req.payload.update({
+            collection: 'availability',
+            id: slotId,
+            overrideAccess: true,
+            req,
+            data: { available: false },
+          })
+        }
+
+        if (operation === 'update' && previousDoc?.status !== 'cancelled' && doc.status === 'cancelled') {
+          await req.payload.update({
+            collection: 'availability',
+            id: slotId,
+            overrideAccess: true,
+            req,
+            data: { available: true },
+          })
+        }
+        return doc
+      },
+    ],
     beforeValidate: [
       async ({ data, operation, originalDoc, req }) => {
         if (operation === 'update' && data?.status && originalDoc) {
