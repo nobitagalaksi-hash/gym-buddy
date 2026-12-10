@@ -19,7 +19,7 @@ const specialties = [
   { name: 'Pilates & Yoga', category: 'pilates-yoga', slug: 'pilates-yoga', specialty: 'Pilates' },
   { name: 'Weight Management', category: 'weight-loss', slug: 'weight-management', specialty: 'Weight' },
   { name: 'Mobility', category: 'mobility', slug: 'mobility', specialty: 'Mobility' },
-]
+] as const
 
 const cities = ['Jakarta Selatan', 'Jakarta Pusat', 'Tangerang Selatan', 'Jakarta Barat', 'Jakarta Timur']
 
@@ -84,7 +84,10 @@ if (existingTrainerCount.totalDocs > 0) {
 const trainers = []
 
 for (let index = 0; index < 200; index++) {
-  const level = index < 50 ? 'professional' : index < 120 ? 'senior' : 'junior'
+  const level = (index < 50 ? 'professional' : index < 120 ? 'senior' : 'junior') as
+    | 'professional'
+    | 'senior'
+    | 'junior'
   const specialtyIndex = index % specialties.length
   const specialty = specialties[specialtyIndex]
   const service = serviceByCategory.get(specialty.category)
@@ -101,10 +104,10 @@ for (let index = 0; index < 200; index++) {
       ? 4 + (index % 6)
       : 1 + (index % 4)
   const price = level === 'professional'
-    ? 250000 + (index % 5) * 30000
+    ? 150000 + (index % 16) * 5000
     : level === 'senior'
-      ? 180000 + (index % 5) * 25000
-      : 120000 + (index % 5) * 20000
+      ? 100000 + (index % 11) * 5000
+      : 50000 + (index % 11) * 5000
 
   trainers.push({
     data: {
@@ -121,7 +124,7 @@ for (let index = 0; index < 200; index++) {
       serviceArea: city,
       rating: Number((4.2 + ((index * 7) % 8) / 10).toFixed(1)),
       reviewCount: 15 + ((index * 11) % 180),
-      verificationStatus: 'verified',
+      verificationStatus: 'verified' as const,
       certifications: [
         { name: level === 'professional' ? 'Certified Professional Trainer' : level === 'senior' ? 'Senior Fitness Certification' : 'Junior Fitness Certification' },
       ],
