@@ -16,6 +16,7 @@ import { Availability } from './collections/Availability'
 import { Bookings } from './collections/Bookings'
 import { Reviews } from './collections/Reviews'
 import { Notifications } from './collections/Notifications'
+import { importExportPlugin } from '@payloadcms/plugin-import-export'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -82,6 +83,10 @@ export default buildConfig({
   },
   plugins: [
     mcpPlugin({}),
+    importExportPlugin({
+      collections: [{ slug: 'trainers', import: true, export: true }],
+      batchSize: 100,
+    }),
     (config) => supabaseStorage.init(config),
   ],
 })

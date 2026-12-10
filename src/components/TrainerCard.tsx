@@ -11,6 +11,7 @@ type TrainerCardProps = {
     price: number
     rating: number
     reviewCount: number
+    level?: 'professional' | 'senior' | 'junior' | null
     photo?: { url?: string | null; alt?: string | null } | null
   }
 }
@@ -43,6 +44,11 @@ export function TrainerCard({ trainer }: TrainerCardProps) {
           <div>
             <h2 className="text-lg font-bold tracking-[-0.02em]">{trainer.name}</h2>
             <p className="mt-1 text-sm text-[#747870]">{trainer.specialty}</p>
+            {trainer.level ? (
+              <p className="mt-1 text-xs font-semibold capitalize text-[#647b5b]">
+                {trainer.level}
+              </p>
+            ) : null}
           </div>
           <div className="flex items-center gap-1 text-sm font-semibold">
             <Star className="size-4 text-[#e6a21a]" />

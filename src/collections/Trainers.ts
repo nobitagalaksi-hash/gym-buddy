@@ -56,6 +56,18 @@ export const Trainers: CollectionConfig = {
     { name: 'photo', type: 'upload', relationTo: 'media', required: true },
     { name: 'specialty', type: 'text', required: true, index: true },
     {
+      name: 'level',
+      type: 'select',
+      required: false,
+      defaultValue: 'junior',
+      index: true,
+      options: [
+        { label: 'Professional', value: 'professional' },
+        { label: 'Senior', value: 'senior' },
+        { label: 'Junior', value: 'junior' },
+      ],
+    },
+    {
       name: 'services',
       type: 'relationship',
       relationTo: 'services',

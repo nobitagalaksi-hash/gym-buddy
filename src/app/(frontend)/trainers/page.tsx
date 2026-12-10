@@ -10,10 +10,10 @@ import type { Trainer } from '@/payload-types'
 export default async function TrainersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; city?: string; specialty?: string }>
+  searchParams: Promise<{ q?: string; city?: string; specialty?: string; level?: string }>
 }) {
   await connection()
-  const { q = '', city = '', specialty = '' } = await searchParams
+  const { q = '', city = '', specialty = '', level = '' } = await searchParams
 
   let trainers: Trainer[] = []
 
@@ -28,6 +28,7 @@ export default async function TrainersPage({
     }
     if (city) conditions.push({ city: { equals: city } })
     if (specialty) conditions.push({ specialty: { contains: specialty } })
+    if (level) conditions.push({ level: { equals: level } })
 
     const result = await payload.find({
       collection: 'trainers',
@@ -72,7 +73,7 @@ export default async function TrainersPage({
           <form
             action="/trainers"
             method="get"
-            className="grid gap-3 rounded-2xl border border-[#e4dfd6] bg-white p-3 shadow-[0_12px_40px_rgba(43,50,40,.06)] md:grid-cols-[1.5fr_1fr_1fr_auto]"
+            className="grid gap-3 rounded-2xl border border-[#e4dfd6] bg-white p-3 shadow-[0_12px_40px_rgba(43,50,40,.06)] md:grid-cols-[1.5fr_1fr_1fr_1fr_auto]"
           >
             <label className="relative">
               <span className="sr-only">Cari trainer</span>
@@ -107,6 +108,15 @@ export default async function TrainersPage({
                 <option value="Mobility">Mobility</option>
               </select>
             </label>
+            <label>
+              <span className="sr-only">Tingkat</span>
+              <select className="form-input border-0 bg-[#f7f6f1]" name="level" defaultValue={level}>
+                <option value="">Semua tingkat</option>
+                <option value="junior">Junior</option>
+                <option value="professional">Professional</option>
+                <option value="senior">Senior</option>
+              </select>
+            </label>
             <button className="btn-primary min-h-13 px-7" type="submit">
               Cari
             </button>
@@ -125,6 +135,7 @@ export default async function TrainersPage({
                     price: trainer.price,
                     rating: trainer.rating ?? 0,
                     reviewCount: trainer.reviewCount ?? 0,
+                    level: trainer.level,
                     photo: typeof trainer.photo === 'object' ? trainer.photo : null,
                   }}
                 />
