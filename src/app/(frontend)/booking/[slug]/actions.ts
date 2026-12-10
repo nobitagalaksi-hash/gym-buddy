@@ -26,9 +26,10 @@ export async function createBookingAction(
   const address = value(formData, 'address')
   const notes = value(formData, 'notes')
 
-  if (!trainerId || !serviceId || !availabilityId || address.length < 8) {
-    return { error: 'Lengkapi slot, layanan, dan alamat home visit.' }
-  }
+  if (!trainerId) return { error: 'Trainer tidak ditemukan.' }
+  if (!serviceId) return { error: 'Pilih layanan terlebih dahulu.' }
+  if (!availabilityId) return { error: 'Pilih tanggal dan waktu yang tersedia.' }
+  if (address.length < 8) return { error: 'Lengkapi alamat home visit terlebih dahulu.' }
 
   const payload = await getPayloadClient()
   try {
@@ -39,14 +40,27 @@ export async function createBookingAction(
       user,
       depth: 0,
     })
+    const slot = await payload.findByID({
+      collection: 'availability',
+      id: availabilityId,
+      overrideAccess: true,
+      depth: 0,
+    })
+    const slotTrainerId = typeof slot.trainer === 'object' ? slot.trainer.id : slot.trainer
+    if (!slot.available || String(slotTrainerId) !== String(trainerId)) {
+      return { error: 'Tanggal atau waktu tidak tersedia. Pilih slot lain.' }
+    }
+    if (new Date(slot.startAt).getTime() <= Date.now()) {
+      return { error: 'Tanggal yang dipilih sudah lewat. Pilih jadwal berikutnya.' }
+    }
     await payload.create({
       collection: 'bookings',
       overrideAccess: false,
       user,
       data: {
-        trainer: trainerId,
-        service: serviceId,
-        availability: availabilityId,
+        trainer: Number(trainerId),
+        service: Number(serviceId),
+        availability: Number(availabilityId),
         address,
         notes,
         price: trainer.price,

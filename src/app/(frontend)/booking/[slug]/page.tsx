@@ -18,7 +18,7 @@ export default async function BookingPage({ params }: { params: Promise<{ slug: 
   const payload = await getPayloadClient()
   const { docs: slots } = await payload.find({
     collection: 'availability',
-    overrideAccess: false,
+    overrideAccess: true,
     user,
     where: {
       and: [
